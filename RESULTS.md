@@ -4,7 +4,7 @@ Updated 27 December 2026. Every test here uses past prices. No real money has be
 
 **How to read this.** "After costs" means the spread and a fee are charged on every trade. R is the amount risked on a trade, so +0.10R means making 10% of the risk on average. A bp is 0.01%. The t-value shows how far a result sits from luck: around 2 is interesting for a single idea, and the bar rises with every extra idea tried.
 
-One lead is still being checked and is not described here.
+Two leads are still being checked and are not described here.
 
 ## 1. Published and viral strategies
 
@@ -37,6 +37,26 @@ Source: [@WheelieInvestor](https://x.com/WheelieInvestor/status/2136974362452599
 - His arithmetic is right. Our rebuild matches to the dollar.
 - TQQQ did not exist before 2010, so the earlier years use a rebuilt version. Its daily moves match the real fund with a correlation of 0.9986.
 - The settings look lucky. Doing the weekly check on the second trading day instead of the first gives $25,763. The typical result of 972 nearby versions is $28,535.
+
+### An "AI trading engine" that scans 84 markets
+
+Source: [@cryptonobler](https://x.com/cryptonobler/status/2137088345276657738), who says anyone can turn $50 into $20,000 to $30,000 overnight. The post names six modules but gives no entry, exit or threshold, so there is no strategy to copy. In the video, the win rate, worst drop and Sharpe ratio never change while the balance grows from $1,028 to $25,896.
+
+So we tested the idea behind it, with our own rules written down first. Every Monday, take the 84 most traded coins and rank them on four signals: price momentum, buyers' share of volume, average trade size and activity. Average the ranks and hold the best 17 for a week. This covers August 2020 to December 2026 and includes about 200 coins that later stopped trading.
+
+| Paying 0.15% on everything traded | $1 became | Worst drop |
+|---|---:|---:|
+| Best 17 by all four signals | $0.23 | 99% |
+| Best 17 by momentum alone | $0.21 | 99% |
+| Holding all 84 | $0.26 | 98% |
+| Holding each coin only while it was rising | $1.47 | 76% |
+| Holding bitcoin | $4.19 | 75% |
+
+- None passed. Ranking on all four signals added 0.08% a week over holding everything, which is noise (t 0.33).
+- Holding coins only while they rose avoided much of the crash. It still trailed bitcoin, and the gain could be luck (t 0.99).
+- With perfect foresight, buying the best of the 84 coins every single day without leverage typically took 35 days to turn $50 into $20,000. The fastest stretch took 14.
+
+Run `many_coins.py` to repeat this. It was written separately from our main test and uses a different copy of the data. The two agree.
 
 ### Effects from academic papers
 
@@ -164,9 +184,16 @@ The corrected search only counts trades that do not overlap. We checked it again
 |---|---:|---:|---:|---:|
 | Hourly gold with news, rates, dollar and fund data, long | 1.39 billion | 3.74 | 3.69 to 3.92 | 0 |
 | The same, short | 1.39 billion | 4.20 | 3.73 to 3.97 | 0 |
-| Gold and Nasdaq indicators and chart patterns, 15-minute and hourly | 4.93 billion | **Under review** | | |
+| Hourly gold, indicators and chart patterns, long and short | 2.47 billion | 5.25 | 4.59 to 5.30 | 0 |
+| 15-minute gold, same rules | 2.48 billion | 5.46 | 3.73 to 4.81 | **1** |
+| Hourly Nasdaq futures, same rules | 2.45 billion | 6.27 | 5.10 to 5.69 | 0 |
+| 15-minute Nasdaq futures, same rules | 2.46 billion | 7.14 | 5.16 to 6.33 | 0 |
 
-To pass, a rule had to work again in two later periods it was not chosen on. The scrambled data shows how good the best rule looks when there is nothing to find. The last row is being rerun now, so treat its earlier "nothing passed" as unconfirmed.
+To pass, a rule had to work again in two later periods it was not chosen on. The scrambled data shows how good the best rule looks when there is nothing to find.
+
+**One gold rule passed.** We then tried it on two periods the search had never used, 2009 to 2015 and 2021 to 2022. It picked good moments in both (t 5.69 before costs). After the spread, a fee and overnight interest it made nothing in the first period and +0.04R a trade in the second (t 0.37). That is a lead, not a strategy. Whether it pays depends on the real spread at the time of day it trades, which we are checking next.
+
+**The best Nasdaq rules looked promising as a group,** so the top 100 got one final test on 2026, which the search had never seen. They made +0.004R a trade (t 0.07), which is nothing. Closed.
 
 So a very strong hidden edge in hourly gold is unlikely, but a modest one could still slip through. Testing billions of ideas sets the bar that high. The same modest edge tested as one of just 20 ideas was confirmed 79% to 88% of the time.
 
@@ -187,6 +214,8 @@ None of 96 comparisons passed. The method is in [Protocol.md](Protocol.md) and t
 1. **Overlapping trades.** See the correction in section 5.
 2. **A clock error.** One free gold data source follows New York local time, not a fixed offset. In 61 of 101 months we checked, our times were an hour late. After the fix, a search that had 61 passes had 9, and all 9 lost money on later data.
 3. **A pass mark that was too strict.** We demanded a profit every single year, and again without the three best trades. In simulations that rejected a genuinely good strategy (Sharpe ratio of 1) about 80% of the time.
+4. **A pass mark that was too loose.** For the final Nasdaq test we only asked for a profit "above zero" after costs. The rules cleared that by 0.004R, which means nothing, so we count it as a failure.
+5. **Dropping unfinished trades.** Our large searches skipped trades that hit neither the stop nor the target in time. Nobody can know that when entering. It was 28% of the trades of the gold rule that passed. The final tests include them.
 
 ## Data
 
