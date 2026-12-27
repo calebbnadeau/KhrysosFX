@@ -4,7 +4,7 @@ Updated 27 December 2026. Every test here uses past prices. No real money has be
 
 **How to read this.** "After costs" means the spread and a fee are charged on every trade. R is the amount risked on a trade, so +0.10R means making 10% of the risk on average. A bp is 0.01%. The t-value shows how far a result sits from luck: around 2 is interesting for a single idea, and the bar rises with every extra idea tried.
 
-Two leads are still being checked and are not described here.
+At least one lead is still being checked and is not described here.
 
 ## 1. Published and viral strategies
 
@@ -76,6 +76,26 @@ We tried it on every political market with at least $1,000 traded, buying once a
 - Since 9 December the international site pays 5% a year on some positions. If every bet had earned that, the result would have been 1.5% ahead of Treasury bills, which could still be luck (t 1.59).
 
 Run `political_favorites.py` to repeat this. It was written separately from our main test, and the two agree.
+
+### "Buy the lower low" on the S&P 500
+
+Source: [@domisliifee](https://www.tiktok.com/@domisliifee/video/7723681082721258765), a ten-minute supply and demand lesson. When the 4-hour chart is rising, wait for a lower low on the 5-minute chart and mark that candle as a zone. Buy when price comes back to the zone and then breaks the previous candle's high. The stop goes just under the zone and the target is 1.5 times the risk. The video says "mathematically you have to be profitable" because the wins are bigger than the losses.
+
+We read the exact rule from the trades on his screen. Our program finds all five trades he takes in the video. Four end the same way. The fifth misses its target by 0.4 points on our prices and becomes a loss.
+
+| S&P 500 prices | Trades | Won | Average result | Random buys in the same uptrend |
+|---|---:|---:|---:|---:|
+| First feed, October 2019 to December 2026, real spread | 3,101 | 37.9% | -0.053R (t -2.39) | -0.073R |
+| Second feed, January 2020 to November 2026, 0.5 point spread | 2,987 | 39.0% | -0.027R (t -1.16) | -0.030R |
+| Second feed, November 2010 to December 2019, 0.5 point spread | 3,573 | 36.0% | -0.103R (t -4.96) | -0.127R |
+
+- **Bigger wins are not enough.** With a target of 1.5 times the risk, 40% of trades must win just to break even. It never got there over any of these periods.
+- **The zone added almost nothing.** Buying at random moments in the same month, hour and uptrend, with the same stop size, did about as well.
+- **There is a small edge before costs,** between +0.04R and +0.09R a trade. The spread is bigger than that.
+- **The "LL" label is late.** The indicator prints it four candles after the low, so an old chart makes it look like the low was marked as it happened. Waiting for the label did no better: 3,193 trades, -0.067R (t -3.22).
+- On the first feed, the mirrored sells also lost (-0.13R), and so did buying and selling the Nasdaq the same way (-0.05R and -0.09R).
+
+Run `lower_low.py` to repeat the second and third rows. It was written separately from our main test. Given the same prices, the two agree on all 3,100 finished trades.
 
 ### Effects from academic papers
 
