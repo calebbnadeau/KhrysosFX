@@ -107,14 +107,68 @@ Polymarket's 5-minute and 15-minute markets.
 - Fourteen simple rules on 4,320 back-to-back 15-minute markets, such as buying the favourite or following the last window: none passed.
 - In August 2026, settlement changed from a single price to a 60-second average. Backtests built on the old rule no longer match real results.
 
+### The "95 cent sniper"
+
+Source: [a video by Moon Dev](https://x.com/moondevonyt/status/2136794172971790646), who shows the full code. In the last minute, once a side is worth 95 cents or more, the bot waits with a buy order at 95 cents. A win pays 5 cents and a loss costs 95, so it needs to win about 95% of the time.
+
+We replayed it on real trades in all 8,640 five-minute markets from 26 November to 25 December 2026. "Generous" assumes our order was first in line. "Strict" assumes it was last.
+
+| Version | Orders filled | Won | Needed | Per share |
+|---|---:|---:|---:|---:|
+| Latest version (bitcoin's lead is small), generous | 2,414 | 94.4% | 94.1% | +0.31 cents (t 0.67) |
+| Latest version, strict | 1,931 | 93.0% | 94.1% | -1.15 cents (t -1.98) |
+| Earlier version (big lead), generous | 113 | 92.0% | 94.4% | -2.36 cents (t -0.94) |
+| Earlier version, strict | 86 | 89.5% | 94.3% | -4.74 cents (t -1.45) |
+
+The catch is who fills the order. A side worth 95 cents went on to win 97.7% of the time. But a side on its way to losing has to fall back through 95 cents, so the order was filled on all 136 losers. Winners often never come back, so it was filled on only 40% of them.
+
+Run `five_minute_bot.py` to repeat this. It was written separately from our main test, and the two agree.
+
+### Five-minute against fifteen-minute "arbitrage"
+
+The same video suggests buying Up in one market and Down in the other when both end at the same moment. Both settle on the same price but start from different ones, so the order matters:
+
+- Up on the **lower** starting price plus Down on the **higher** one always pays at least $1.
+- The other way round pays nothing if the price ends between them. That happened in 36% of 1,344 pairs.
+
+The safe pair cost $1.40 on average and paid $1.36. In 11% of pairs it dipped under $1 for a moment, usually with about 9 cents of profit available in total. One second later the average gain was 0.1 cents, which is nothing (t 0.05).
+
+### A bot that "never sells"
+
+[This post](https://x.com/smaaaaliy/status/2136923986487554451) says a bot made $47,600 from 19 to 25 December. We checked the wallet's public trades.
+
+- **True:** we count 40,173 buys, no sells, $1.03 million bought, 60% of markets profitable and $51,000 made after fees.
+- **Left out:** it lost about $5,000 over the six weeks before, and about $9,800 in the day after.
+- Two long shots bought under 10 cents made $26,600 of that week. Without them it made $24,400.
+- It is hard to copy. Two seconds after it buys, the same side costs 2.0 cents more. Its whole profit is 2.3 cents a share.
+
 ## 5. Very large searches
 
 - 644 million settings on gold and three currency pairs. The few that looked good on 2016 to 2020 lost money or went flat afterwards.
-- 7.7 billion three-condition rules on gold and Nasdaq. Nothing passed.
+- 7.7 billion three-condition rules on gold and Nasdaq. Nothing passed, but the way we scored them had a fault. See below.
 
-**Correction, 27 December 2026.** The three-condition searches counted overlapping signals as separate trades, which favoured rules with a few long clusters. To measure the damage, we hid a realistic edge in the hourly gold data, worth an annual Sharpe ratio of about 1.2. Across 800 tries, the search found it 0% of the time. So "nothing passed" there only rules out very large edges.
+**Correction, 27 December 2026.** Those searches counted overlapping signals as separate trades, which favoured rules with a few long clusters. To measure the damage, we hid fake edges of known strength in the hourly gold data and checked whether each search could find them.
 
-Tested as one of just 20 ideas, the same hidden edge was confirmed 79% to 88% of the time. We have built a corrected search and checked it against a separate recount of 300 rules with no differences. The full rerun has not been done yet.
+| Strength of the hidden edge (annual Sharpe ratio) | Old search found | Corrected search found |
+|---|---:|---:|
+| 1.2, a good but modest strategy | 0 of 20 | 0 of 20 |
+| 2.4 | 0 of 20 | 10 of 20 |
+| 3.6 | 0 of 20 | 17 of 20 |
+| 4.9 | 2 of 20 | 20 of 20 |
+
+The corrected search only counts trades that do not overlap. We checked it against a separate recount of 300 rules with no differences.
+
+**What the rerun shows**
+
+| Search | Rules | Best score, real data | Best score, scrambled data | Passed |
+|---|---:|---:|---:|---:|
+| Hourly gold with news, rates, dollar and fund data, long | 1.39 billion | 3.74 | 3.69 to 3.92 | 0 |
+| The same, short | 1.39 billion | 4.20 | 3.73 to 3.97 | 0 |
+| Gold and Nasdaq indicators and chart patterns, 15-minute and hourly | 4.93 billion | **Under review** | | |
+
+To pass, a rule had to work again in two later periods it was not chosen on. The scrambled data shows how good the best rule looks when there is nothing to find. The last row is being rerun now, so treat its earlier "nothing passed" as unconfirmed.
+
+So a very strong hidden edge in hourly gold is unlikely, but a modest one could still slip through. Testing billions of ideas sets the bar that high. The same modest edge tested as one of just 20 ideas was confirmed 79% to 88% of the time.
 
 `luck_test.py` shows the same problem on random prices. The best of 2,000 rules turns $10,000 into about $27,000 with nothing there to find. With a small real edge hidden in the prices, searching 2,000 ideas confirmed it 3% of the time and searching 20 confirmed it 28%. The experiment comes from [@imryven](https://x.com/imryven/status/2136170259040133551).
 
@@ -130,7 +184,7 @@ None of 96 comparisons passed. The method is in [Protocol.md](Protocol.md) and t
 
 ## Mistakes we found in our own work
 
-1. **Overlapping trades.** See the correction above.
+1. **Overlapping trades.** See the correction in section 5.
 2. **A clock error.** One free gold data source follows New York local time, not a fixed offset. In 61 of 101 months we checked, our times were an hour late. After the fix, a search that had 61 passes had 9, and all 9 lost money on later data.
 3. **A pass mark that was too strict.** We demanded a profit every single year, and again without the three best trades. In simulations that rejected a genuinely good strategy (Sharpe ratio of 1) about 80% of the time.
 

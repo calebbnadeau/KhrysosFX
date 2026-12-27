@@ -15,7 +15,9 @@ Updated 27 December 2026. Full numbers are in [RESULTS.md](RESULTS.md).
 | Classic chart patterns on 15-minute charts | Won 47% to 53% of the time before costs. None made money after costs |
 | Gold: news, interest rates, the dollar, fund flows | No direction rule passed. We could forecast how far gold will move, but not which way |
 | Bitcoin 5 and 15-minute up/down markets | Patterns exist in the chart, but the market price already includes them |
-| Billions of indicator combinations on gold and Nasdaq | Nothing passed, but we found a flaw in our own search. See the [correction](RESULTS.md#5-very-large-searches) |
+| A "95 cent sniper" bot for those markets, shown on YouTube and X | Breaks even at best. Its order was filled on every loser but only 40% of the winners |
+| A viral bot wallet that "never sells" | The profit is real. The post showed its best week, and copying it two seconds later costs nearly all of the edge |
+| Billions of indicator combinations on gold and Nasdaq | Nothing passed. We found a fault in our own search, fixed it and reran the main gold search: still nothing. The rest is [under review](RESULTS.md#5-very-large-searches) |
 
 ## Try it yourself
 
@@ -26,10 +28,11 @@ python audit.py              # checks the first release, nothing to install
 pip install numpy pandas
 python luck_test.py          # 2,000 strategies on random prices: watch luck look like skill
 python vix_rotation.py       # rebuilds the viral strategy, then tests it on earlier years
+python five_minute_bot.py    # replays the 95 cent bot on a week of real trades, about 2 minutes
 python instant_account.py    # what a cheap prop account needs before it pays you
 ```
 
-`vix_rotation.py` downloads free daily prices the first time. The others work offline.
+`vix_rotation.py` and `five_minute_bot.py` download free public data. The others work offline. None of them can place an order.
 
 ## How we test
 
@@ -44,7 +47,7 @@ python instant_account.py    # what a cheap prop account needs before it pays yo
 | File | What it is |
 |---|---|
 | [RESULTS.md](RESULTS.md) | Every test so far, with numbers and our own mistakes |
-| `luck_test.py`, `vix_rotation.py`, `instant_account.py` | Experiments you can run |
+| `luck_test.py`, `vix_rotation.py`, `instant_account.py`, `five_minute_bot.py` | Experiments you can run |
 | `tbill.csv` | US Treasury bill rate used by `vix_rotation.py` |
 | [Protocol.md](Protocol.md), `flow.csv`, `masks.csv`, `audit.py` | The first release: does the previous hour help on gold? None of 96 comparisons passed |
 
