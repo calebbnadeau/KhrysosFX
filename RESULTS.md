@@ -58,6 +58,25 @@ So we tested the idea behind it, with our own rules written down first. Every Mo
 
 Run `many_coins.py` to repeat this. It was written separately from our main test and uses a different copy of the data. The two agree.
 
+### Buying political favourites on Polymarket
+
+Source: [@goatyishere](https://x.com/goatyishere/status/2136789958253785428), "How to Make $300 a Day on Prediction Markets". It builds on [Page and Clemen, 2013](https://doi.org/10.1111/j.1468-0297.2012.02561.x), a real study of an older betting site: long before an event, the likely side tends to be a little too cheap. So buy political outcomes priced above 50 cents with more than 100 days to go, and hold them until they settle.
+
+We tried it on every political market with at least $1,000 traded, buying once at 50 to 95 cents, from December 2022 to August 2026. The listed price is often one nobody can buy at. So in markets under $250,000 we used what the next buyer really paid, and in bigger ones the listed price plus 1 cent.
+
+| After the 5% fee rate | Bets | Average price | Won | Profit per bet | Treasury bills, same days |
+|---|---:|---:|---:|---:|---:|
+| All political favourites | 2,562 | 83.4 cents | 85.1% | +0.97% | +2.07% |
+| Only NO on one name in a race of three or more | 1,055 | 83.8 cents | 85.3% | +1.12% | +1.84% |
+
+- **The bias is real but small.** Favourites won 1.7 points more often than their price implied (t 2.20). The post's formula expected 4.6% profit on these same bets.
+- **Neither version passed.** The money was tied up for about six months a bet and earned less than Treasury bills, though that gap could be luck (t -1.04 and -0.71).
+- **$300 a day would take millions.** The post's own example puts in $802 for an expected $51.51 after 683 days. That is 8 cents a day, so $300 a day needs about $3.2 million. At the profit we measured it needs $5.9 million.
+- **The formula contradicts itself in big races.** On 27 December, NO on all 39 Republican names on offer cost about 10 cents more than it pays if one of them wins. The formula says the same bundle is worth about 31 cents more than it costs.
+- Since 9 December the international site pays 5% a year on some positions. If every bet had earned that, the result would have been 1.5% ahead of Treasury bills, which could still be luck (t 1.59).
+
+Run `political_favorites.py` to repeat this. It was written separately from our main test, and the two agree.
+
 ### Effects from academic papers
 
 Judged only on dates after each paper's own data.
@@ -216,6 +235,7 @@ None of 96 comparisons passed. The method is in [Protocol.md](Protocol.md) and t
 3. **A pass mark that was too strict.** We demanded a profit every single year, and again without the three best trades. In simulations that rejected a genuinely good strategy (Sharpe ratio of 1) about 80% of the time.
 4. **A pass mark that was too loose.** For the final Nasdaq test we only asked for a profit "above zero" after costs. The rules cleared that by 0.004R, which means nothing, so we count it as a failure.
 5. **Dropping unfinished trades.** Our large searches skipped trades that hit neither the stop nor the target in time. Nobody can know that when entering. It was 28% of the trades of the gold rule that passed. The final tests include them.
+6. **Prices nobody could buy at.** Our first run of the political favourites test paid the listed price plus 1 cent and showed +3.0% a bet. In smaller markets, real buyers paid 2.3 cents more than the listed price on average, and in 29% of all cases nobody bought in our price range within two weeks. Using real purchases cut the profit to +1.0%.
 
 ## Data
 

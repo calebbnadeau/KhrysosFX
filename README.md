@@ -1,6 +1,6 @@
 # KhrysosFX
 
-Open research on gold, currencies, stock-index futures and bitcoin markets. We take strategies that people post, sell or publish, test them on past prices with real trading costs, and share what happened, including the failures.
+Open research on gold, currencies, stock-index futures, crypto and prediction markets. We take strategies that people post, sell or publish, test them on past prices with real trading costs, and share what happened, including the failures.
 
 **Research only.** Nothing here is a signal or advice. Nothing here trades real money, and no strategy in this repo has been proven profitable.
 
@@ -18,6 +18,7 @@ Updated 27 December 2026. Full numbers are in [RESULTS.md](RESULTS.md).
 | A "95 cent sniper" bot for those markets, shown on YouTube and X | Breaks even at best. Its order was filled on every loser but only 40% of the winners |
 | A viral bot wallet that "never sells" | The profit is real. The post showed its best week, and copying it two seconds later costs nearly all of the edge |
 | An "AI trading engine" post: $50 to $20,000 overnight | It gives no rules, so there is nothing to copy. Our version of the idea ranked 84 coins on four signals and turned $1 into $0.23 between 2020 and 2026. Bitcoin turned $1 into $4.19 |
+| A post on making "$300 a day" by buying political favourites early on Polymarket | The bias is real but small. 2,562 bets made 1.0% each after fees in about six months. Treasury bills paid 2.1% |
 | Billions of indicator combinations on gold and Nasdaq | We found a fault in our own search, fixed it and reran 12.6 billion rules. One gold rule survived. It times gold well in years it had never seen, but costs take [nearly all of the profit](RESULTS.md#5-very-large-searches) |
 
 ## Try it yourself
@@ -25,16 +26,17 @@ Updated 27 December 2026. Full numbers are in [RESULTS.md](RESULTS.md).
 You need Python 3.10 or newer.
 
 ```
-python audit.py              # checks the first release, nothing to install
+python audit.py                # checks the first release, nothing to install
 pip install numpy pandas
-python luck_test.py          # 2,000 strategies on random prices: watch luck look like skill
-python vix_rotation.py       # rebuilds the viral strategy, then tests it on earlier years
-python five_minute_bot.py    # replays the 95 cent bot on a week of real trades, about 2 minutes
-python many_coins.py         # ranks 84 coins every week, a few minutes the first time
-python instant_account.py    # what a cheap prop account needs before it pays you
+python luck_test.py            # 2,000 strategies on random prices: watch luck look like skill
+python vix_rotation.py         # rebuilds the viral strategy, then tests it on earlier years
+python five_minute_bot.py      # replays the 95 cent bot on a week of real trades, about 2 minutes
+python many_coins.py           # ranks 84 coins every week, a few minutes the first time
+python political_favorites.py  # buys political favourites early, about 6 minutes
+python instant_account.py      # what a cheap prop account needs before it pays you
 ```
 
-`vix_rotation.py`, `five_minute_bot.py` and `many_coins.py` download free public data. The others work offline. None of them can place an order.
+`vix_rotation.py`, `five_minute_bot.py`, `many_coins.py` and `political_favorites.py` download free public data. The others work offline. None of them can place an order.
 
 ## How we test
 
@@ -49,8 +51,8 @@ python instant_account.py    # what a cheap prop account needs before it pays yo
 | File | What it is |
 |---|---|
 | [RESULTS.md](RESULTS.md) | Every test so far, with numbers and our own mistakes |
-| `luck_test.py`, `vix_rotation.py`, `instant_account.py`, `five_minute_bot.py`, `many_coins.py` | Experiments you can run |
-| `tbill.csv` | US Treasury bill rate used by `vix_rotation.py` |
+| `luck_test.py`, `vix_rotation.py`, `instant_account.py`, `five_minute_bot.py`, `many_coins.py`, `political_favorites.py` | Experiments you can run |
+| `tbill.csv` | US Treasury bill rate used by `vix_rotation.py` and `political_favorites.py` |
 | [Protocol.md](Protocol.md), `flow.csv`, `masks.csv`, `audit.py` | The first release: does the previous hour help on gold? None of 96 comparisons passed |
 
 ## Where this is going
