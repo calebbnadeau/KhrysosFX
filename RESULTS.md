@@ -1,6 +1,6 @@
 # Results
 
-Updated 27 December 2026. Every test here uses past prices. No real money has been traded.
+Updated 28 December 2026. Every test here uses past prices. No real money has been traded.
 
 **How to read this.** "After costs" means the spread and a fee are charged on every trade. R is the amount risked on a trade, so +0.10R means making 10% of the risk on average. A bp is 0.01%. The t-value shows how far a result sits from luck: around 2 is interesting for a single idea, and the bar rises with every extra idea tried.
 
@@ -97,6 +97,24 @@ We read the exact rule from the trades on his screen. Our program finds all five
 
 Run `lower_low.py` to repeat the second and third rows. It was written separately from our main test. Given the same prices, the two agree on all 3,100 finished trades.
 
+### A fair value gap entry from TikTok, with bigger bets on better setups
+
+Source: [@bigescoe](https://www.tiktok.com/@bigescoe/video/7724229970725178637), who shows $7,565.50 of closed profit. We could not verify that figure. Price returns to a 1-hour fair value gap, sweeps a low on the 1-minute chart, breaks back up through a small opposing gap and retests it. Buy there, with the stop under the sweep and the next 1-hour gap as the target. Sells are the mirror image.
+
+The video leaves some details open, so this is our reading of it, not his exact method. He also adds to trades, and we did not.
+
+| 2020 to November 2026, after costs | Trades | Average result |
+|---|---:|---:|
+| Gold | 424 | -0.235R |
+| GBPUSD | 397 | -0.554R |
+| EURUSD | 406 | -0.582R |
+| USDJPY | 334 | -0.609R |
+
+- **It loses on all four markets.** Taking away every cost except the spread still left it at about -0.31R a trade.
+- **Betting more on better setups did not rescue it.** We scored each setup out of 100 and risked $0 to $1,500 on it. Handing out the same bet sizes at random did as well or better in 94.5% of 1,000 tries.
+- We also asked how often it would make $3,000 in one week on a simulated $100,000 account. The best of six ways to size the bets managed it in 20 of 179 weeks.
+- Our data has gaps. Those 179 weeks are only half of the calendar: none are from 2021 or 2022, and three are from 2023.
+
 ### Effects from academic papers
 
 Judged only on dates after each paper's own data.
@@ -157,6 +175,40 @@ Trading gold for a few minutes is expensive:
 | 4 hours to 1 day | about 4.5% |
 | 1 month | 19%, mostly overnight financing |
 
+### Does the day of the week matter?
+
+2,635 trading days from January 2016 to 24 December 2026, from 6:05 PM to 4:55 PM New York time.
+
+| Day | Days gold rose | Average move |
+|---|---:|---:|
+| Monday | 50.9% | -0.02% |
+| Tuesday | 52.2% | 0.00% |
+| Wednesday | 53.6% | +0.06% |
+| Thursday | 49.7% | +0.02% |
+| Friday | 56.3% | +0.06% |
+
+- **No day stands apart from the others.** The widest gap is Monday's, at t -1.02. Fridays lost money on average in 2021 and 2026.
+- We then tried 550 "if this, then that" rules, half buying and half selling. They combined the weekday, the time of day and one condition, such as yesterday's direction, the trend or RSI. The best score on 2016 to 2021 was below what shuffled data usually gives.
+- **Rules that did well early did no better later.** The link between early and late scores was -0.04.
+- Trading the best past rule each year, from 2019 on, lost 1.4% in total before leverage.
+
+### Can a forecast of the size of the move improve a setup?
+
+We can forecast how far gold will move, so we used that to decide when to sit out and how much to risk. The trades come from the 15-minute gold setup with a trailing stop in section 2, buying and selling. The forecast explained 68% of the variation in the next four hours' move on years it had not seen.
+
+| After costs, per unit risked | 2017 to 2026 | Random version did as well or better | 2010 to 2015 |
+|---|---:|---:|---:|
+| Take every trade | +0.107R | | -0.121R |
+| Skip when a small move is expected | +0.099R | 59% | -0.282R |
+| Skip when costs are high for the expected move | +0.087R | 89% | -0.117R |
+| Bet more when a big move is expected | +0.114R | 44% | -0.183R |
+| Bet less when a big move is expected | +0.101R | 57% | -0.063R |
+
+- **None of the four passed.** Knowing how far gold will move did not tell us which trades would work.
+- Betting less before big moves cut the loss in 2010 to 2015, but the setup still lost money.
+- From 2017 to 2026 buys made +0.201R and sells +0.020R. Both lost in 2010 to 2015, so we do not treat "only buy" as a rule.
+- We have studied these years before, so this can reject an idea but not prove one.
+
 ## 4. Bitcoin up/down markets
 
 Polymarket's 5-minute and 15-minute markets.
@@ -200,6 +252,16 @@ The safe pair cost $1.40 on average and paid $1.36. In 11% of pairs it dipped un
 - **Left out:** it lost about $5,000 over the six weeks before, and about $9,800 in the day after.
 - Two long shots bought under 10 cents made $26,600 of that week. Without them it made $24,400.
 - It is hard to copy. Two seconds after it buys, the same side costs 2.0 cents more. Its whole profit is 2.3 cents a share.
+
+### Copying the top crypto traders
+
+We took the ten most profitable crypto accounts on Polymarket's monthly leaderboard and split their last 90 days into three months. An account had to make money in all three, and still be ahead in the latest month without its best day.
+
+- **Two of ten passed.** A monthly leaderboard picks people who just had a good month, so even that flatters them.
+- **The first had stopped trading.** Its last trade was on 8 November. The later profit came from positions it already held, so there was nothing to copy.
+- **The second trades too finely to copy.** We matched its buys and sells across about 40,000 trades and found $60,570 of profit before costs. Getting a price 1 cent worse on each side turns that into a loss of $177,158.
+
+This says nothing about whether those accounts are skilled. It says that following them from public data would not have paid.
 
 ## 5. Very large searches
 
@@ -247,6 +309,52 @@ We then simulated a trader with no edge who stops each day at +$55. They were pa
 ## 7. First release: does the previous hour help on gold?
 
 None of 96 comparisons passed. The method is in [Protocol.md](Protocol.md) and the data in `flow.csv` and `masks.csv`. `audit.py` checks the counts.
+
+## 8. A list of 115 ideas, and what followed
+
+We wrote down 115 questions about entries, exits, filters, position sizes and prop account rules, then worked through them.
+
+| Outcome | Ideas |
+|---|---:|
+| Failed | 55 |
+| Not enough evidence either way | 22 |
+| Descriptive checks, with no pass or fail | 19 |
+| Could not be tested without data we do not have | 16 |
+| Partly tested | 1 |
+| Nothing in the recording to test | 1 |
+| Kept for a retest on new dates | 1 |
+
+None is ready to trade. These ideas share the same price history, so they are not 115 independent tests.
+
+### Short-term ideas
+
+Each trade risks a planned $500. Results use the higher of our two cost settings. Where two amounts are shown, they are the best and worst case across price feeds and periods.
+
+| Idea | Trades | Result |
+|---|---:|---:|
+| Six EURUSD and GBPUSD rules: one pair leading the other, and reversals at the London fix | 9,313 | -$4,741 to -$90,292 |
+| GBPUSD: fade a false break of the Asian session range | 728 | -$2,002 to -$20,236 |
+| Sell USDJPY just before Wednesday's triple overnight charge | 902 | -$5,846 to -$37,203 |
+| Follow the dollar when EURUSD, USDJPY and gold all agree at 8:30 AM New York | 485 | -$64 to -$19,516 |
+| Nasdaq futures: follow five minutes of 90% one-sided volume | 2,041 | -$44,870 and -$47,640 |
+
+Trade counts add up both price feeds, so some are the same trade seen twice.
+
+**Fading a sudden gold candle.** Bet against any 1-minute candle three times its normal size. We tried two stop sizes and two reaction times on 1,053 signals from 2024 and 2025. Every version lost, by $0.14 to $0.31 an ounce after the spread and a $0.16 fee.
+
+### Can a small local AI model pick trades?
+
+We tried [lev-350m](https://huggingface.co/franckverrot/lev-350m), a free 361-million-parameter model that answers multiple-choice questions and runs on an ordinary PC.
+
+| Gold breakouts, 2016 to 2017 and 2021 to 2025 | Trades | Average result |
+|---|---:|---:|
+| Take every setup | 1,630 | -0.091R |
+| The model's picks | 1,316 | -0.086R |
+
+- Random picks of the same number did as well or better 34% of the time.
+- We also asked it whether 1,367 central bank sentences were hawkish, dovish or neutral. It got 52% right. A plain word list got 55%, and always giving the most common answer got 45%.
+
+This covers one small model and two jobs. It is not a verdict on AI in trading.
 
 ## Mistakes we found in our own work
 
