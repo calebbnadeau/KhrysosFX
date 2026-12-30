@@ -1,0 +1,4 @@
+trigger,fills,closed,unresolved,gap_exits,net_USD,adverse_gap_USD,double_cost_same_fills_USD
+Fair value gap,113,112,1,25,-850.766235,-1808.867636,-1479.713282
+Order block,31,31,0,4,23.598801,-157.228228,-151.863636
+EMA 20 and 50,44,44,0,8,-639.357905,-954.934019,-884.756702

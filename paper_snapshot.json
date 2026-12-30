@@ -1,0 +1,114 @@
+{
+  "mode": "Simulation only. Separate books, not one portfolio. USD rounded per book. Open gains and losses excluded.",
+  "books_as_of": "2026-12-29T22:26:07-05:00",
+  "starting_usd_per_book": 25000,
+  "books": [
+    {
+      "book": "A",
+      "decisions": 10,
+      "fills": 2,
+      "closed": 1,
+      "open": 1,
+      "positive": 0,
+      "negative": 1,
+      "time_exit": 1,
+      "stopped": 0,
+      "closed_cost_usd": 10.24,
+      "closed_net_usd": -19.3
+    },
+    {
+      "book": "B",
+      "decisions": 10,
+      "fills": 2,
+      "closed": 2,
+      "open": 0,
+      "positive": 1,
+      "negative": 1,
+      "time_exit": 2,
+      "stopped": 0,
+      "closed_cost_usd": 20.5,
+      "closed_net_usd": -5.51
+    },
+    {
+      "book": "C",
+      "decisions": 10,
+      "fills": 2,
+      "closed": 2,
+      "open": 0,
+      "positive": 0,
+      "negative": 2,
+      "time_exit": 1,
+      "stopped": 1,
+      "closed_cost_usd": 18.91,
+      "closed_net_usd": -61.31
+    },
+    {
+      "book": "D",
+      "decisions": 10,
+      "fills": 2,
+      "closed": 1,
+      "open": 1,
+      "positive": 0,
+      "negative": 1,
+      "time_exit": 1,
+      "stopped": 0,
+      "closed_cost_usd": 10.24,
+      "closed_net_usd": -1.18
+    },
+    {
+      "book": "E",
+      "decisions": 10,
+      "fills": 2,
+      "closed": 1,
+      "open": 1,
+      "positive": 0,
+      "negative": 1,
+      "time_exit": 1,
+      "stopped": 0,
+      "closed_cost_usd": 10.43,
+      "closed_net_usd": -21.74
+    },
+    {
+      "book": "F",
+      "decisions": 10,
+      "fills": 2,
+      "closed": 2,
+      "open": 0,
+      "positive": 0,
+      "negative": 2,
+      "time_exit": 2,
+      "stopped": 0,
+      "closed_cost_usd": 20.5,
+      "closed_net_usd": -26.42
+    }
+  ],
+  "activity_captured": "2026-12-29T22:26:11-05:00",
+  "separate_grid": [
+    {
+      "group": 1,
+      "settings": 174,
+      "open": 1,
+      "closed": 168
+    },
+    {
+      "group": 2,
+      "settings": 232,
+      "open": 0,
+      "closed": 22
+    },
+    {
+      "group": 3,
+      "settings": 593,
+      "open": 22,
+      "closed": 47
+    },
+    {
+      "group": 4,
+      "settings": 1,
+      "open": 0,
+      "closed": 0
+    }
+  ],
+  "parallel_comparisons": 4872,
+  "interpretation": "The grid and comparison counts overlap in market data and are not additional independent trades."
+}

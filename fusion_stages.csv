@@ -1,0 +1,34 @@
+study,family,registered,enough,fully_priced,positive,positive_all_four,profit_factor,year_test,concentration,search_adjusted,missing_after_sample
+64 corrected,1 vote,3072,2352,1854,2,0,0,0,0,0,498
+64 corrected,2 votes,96768,53802,47202,309,2,0,0,0,0,6600
+64 corrected,3 votes,1999872,718302,660978,8323,100,10,4,0,0,57324
+64 corrected,4 votes,30498048,21603660,19395870,183041,1398,241,108,19,0,2207790
+64 corrected,5 votes,43008,26652,24024,207,0,0,0,0,0,2628
+64 corrected,6 votes,21504,10332,9420,99,0,0,0,0,0,912
+64 corrected,7 votes,6144,2190,1986,30,0,0,0,0,0,204
+64 corrected,8 votes,768,468,432,4,0,0,0,0,0,36
+64 corrected,63 votes,3072,3072,2688,1,0,0,0,0,0,384
+64 corrected,64 votes,48,48,42,0,0,0,0,0,0,6
+64 corrected,breadth,240,240,186,1,0,0,0,0,0,54
+64 corrected,control,192,192,144,0,0,0,0,0,0,48
+64 corrected,quorum,3072,1224,1104,14,0,0,0,0,0,120
+64 corrected,regime,50688,30486,26544,411,5,1,0,0,0,3942
+64 corrected,setup,1152,594,474,6,0,0,0,0,0,120
+64 corrected,setup + confirmation,73728,20160,17424,375,3,1,0,0,0,2736
+64 corrected,switch,9264,9264,7530,6,0,0,0,0,0,1734
+64 corrected,walk forward,288,288,252,2,0,0,0,0,0,36
+64 corrected,portfolio,288,264,240,0,0,0,0,0,0,24
+Expansion,New single,1280,1148,942,8,0,0,0,0,0,206
+Expansion,Event control,384,354,288,5,0,0,0,0,0,66
+Expansion,Filter On,20480,17336,16432,433,8,2,1,0,0,904
+Expansion,Filter Off,20480,17204,16086,341,8,3,3,1,0,1118
+Expansion,New pair,4480,3508,3130,80,3,1,1,0,0,378
+Expansion,Mixed pair,4096,2632,2368,57,1,0,0,0,0,264
+Expansion,Full,20,20,16,0,0,0,0,0,0,4
+Expansion,Topic,160,160,128,2,0,0,0,0,0,32
+Expansion,Drop topic,160,160,138,0,0,0,0,0,0,22
+Expansion,Across,160,160,142,2,0,0,0,0,0,18
+Expansion,Old control,1024,784,618,1,0,0,0,0,0,166
+Expansion,Clock control,32,32,26,0,0,0,0,0,0,6
+Expansion,Combined,16,16,14,0,0,0,0,0,0,2
+Expansion,Drop one,2048,2048,1792,0,0,0,0,0,0,256

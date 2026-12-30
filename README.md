@@ -1,15 +1,22 @@
 # KhrysosFX
 
-Open research on gold, currencies, stock-index futures, crypto and prediction markets. We take strategies that people post, sell or publish, test them on past prices with real trading costs, and share what happened, including the failures.
+Open research on gold, currencies, stock-index futures, crypto and prediction markets. We take strategies that people post, sell or publish, test them on past prices with observed or estimated costs, and share what happened, including the failures.
 
 **Research only.** Nothing here is a signal or advice. Nothing here trades real money, and no strategy in this repo has been proven profitable.
 
 ## What we found so far
 
-Updated 28 December 2026. Full numbers are in [RESULTS.md](RESULTS.md).
+Updated 29 December 2026. See the [full results](RESULTS.md), [indicator guide](indicator_guide.csv) and [paper snapshot](RESULTS.md#12-paper-trading-snapshot).
 
 | We tested | What happened |
 |---|---|
+| Combining 128 direction rules and 16 filters | Of 53,380 candidate settings, 41,188 had enough signals and complete prices. 20 stayed profitable under higher costs and slower fills. None passed the final check for luck |
+| Did two signals agreeing help? | In the old-plus-new comparison, 99.4% of the improvement came from paying costs less often. The average rule still lost money |
+| The original 64 rules, corrected | We fixed 44 wrong readings and reran 32,811,216 settings. The same 19 reached the last check. None passed |
+| Four futures markets, eight-input combinations and simulated evaluation fees | No rule advanced. All 504 fee scenarios lost money on average per start |
+| Replay rules, Bitcoin and a 58-market scan | A Bitcoin rule made $1,014.27 before costs and lost $496.37 after them. Two broader scans found no reliable result |
+| Calendar patterns | [827 summaries](calendar_summary.csv). Even two ways to measure the S&P gave opposite signs for the third week of the month |
+| Six separate paper books, 29 December | Nine exits: one gain and eight losses. Three positions still open. Far too early to rank anything |
 | "Noise zone" day trading, from a 2024 paper | Faded on the S&P once the paper's data ended: +7.6% from May 2024 to 24 December 2026, against +47.5% for holding SPY. Nasdaq did better, but it depends on a few big days and on low costs |
 | A viral QQQ "VIX rotation" | His $46,050 is real arithmetic. The same rules from 1999 to 2010 turned $1,000 into $696, against $841 for holding QQQ |
 | Classic chart patterns on 15-minute charts | Won 47% to 53% of the time before costs. None made money after costs |
@@ -34,6 +41,7 @@ You need Python 3.10 or newer.
 
 ```
 python audit.py                # checks the first release, nothing to install
+python check_update.py         # checks the December 29 tables, no downloads
 pip install numpy pandas
 python luck_test.py            # 2,000 strategies on random prices: watch luck look like skill
 python vix_rotation.py         # rebuilds the viral strategy, then tests it on earlier years
@@ -49,8 +57,8 @@ python instant_account.py      # what a cheap prop account needs before it pays 
 ## How we test
 
 1. Write down the rule and the pass mark before looking at any result.
-2. Charge the real spread plus a fee.
-3. Judge on dates the idea was not built on.
+2. Use observed quotes when available. Otherwise state the cost assumptions and stress them.
+3. Label reused dates as exploration. Reserve new dates for confirmation.
 4. Raise the bar for every extra idea tried.
 5. Publish the failures.
 
@@ -58,18 +66,23 @@ python instant_account.py      # what a cheap prop account needs before it pays 
 
 | File | What it is |
 |---|---|
-| [RESULTS.md](RESULTS.md) | Every test so far, with numbers and our own mistakes |
+| [Indicator guide](indicator_guide.csv), [single rules](single_rules.csv), [stages](fusion_stages.csv), [correction](indicator_correction.csv) | What the rules measure and where they failed |
+| [Paired checks](paired_checks.csv), [methods](research_methods.csv), [data needs](data_needs.csv) | What agreement added, 24 ways to test an idea and 18 questions we could not price |
+| [Futures](futures_screen.csv), [eight inputs](eight_inputs.csv), [evaluation fees](fee_scenarios.csv) | Search counts and hypothetical account economics |
+| [Replays](replay_results.csv), [triggers](trigger_review.csv), [calendar](calendar_summary.csv) | Historical summaries, not executable prices |
+| [Paper snapshot](paper_snapshot.json), [summary checker](check_update.py) | Dated simulation counts and an offline check of the published tables |
+| [RESULTS.md](RESULTS.md) | Published findings, assumptions and our own mistakes |
 | `luck_test.py`, `vix_rotation.py`, `instant_account.py`, `five_minute_bot.py`, `many_coins.py`, `political_favorites.py`, `lower_low.py` | Experiments you can run |
 | `tbill.csv` | US Treasury bill rate used by `vix_rotation.py` and `political_favorites.py` |
 | [Protocol.md](Protocol.md), `flow.csv`, `masks.csv`, `audit.py` | The first release: does the previous hour help on gold? None of 96 comparisons passed |
 
 ## Where this is going
 
-The goal is an app that trades within limits set by its user. We are at step one.
+The goal is an app that trades within limits set by its user. Paper experiments test the mechanics while we look for evidence.
 
 1. Find a strategy that holds up on unseen data after costs. **We are here.**
-2. Paper trade it and compare the fills with the backtest.
-3. Build the app around it with loss limits, position caps and an emergency stop.
+2. Compare a qualifying rule’s paper fills with its backtest.
+3. Verify loss limits, position caps and an emergency stop before considering any real use.
 4. Consider real money only after independent review, broker permission and the user's explicit choice.
 
 ## Join in

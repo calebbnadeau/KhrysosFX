@@ -1,8 +1,10 @@
 # Results
 
-Updated 28 December 2026. Every test here uses past prices. No real money has been traded.
+Updated 29 December 2026. These are historical studies and a separate, dated paper simulation. No real money was traded.
 
-**How to read this.** "After costs" means the spread and a fee are charged on every trade. R is the amount risked on a trade, so +0.10R means making 10% of the risk on average. A bp is 0.01%. The t-value shows how far a result sits from luck: around 2 is interesting for a single idea, and the bar rises with every extra idea tried.
+**Latest:** [Combining indicators](#9-combining-indicators) · [Futures and fees](#10-futures-and-fees) · [Replays and calendar](#11-replays-and-calendar) · [Paper trading](#12-paper-trading-snapshot)
+
+**How to read this.** "After costs" means after the charges described for that study. Some use quotes, others use assumptions. R is the amount risked on a trade, so +0.10R means making 10% of the risk on average. A bp is 0.01%. The t-value shows how far a result sits from luck: around 2 is interesting for a single idea, and the bar rises with every extra idea tried.
 
 At least one lead is still being checked and is not described here.
 
@@ -356,6 +358,104 @@ We tried [lev-350m](https://huggingface.co/franckverrot/lev-350m), a free 361-mi
 
 This covers one small model and two jobs. It is not a verdict on AI in trading.
 
+## 9. Combining indicators
+
+**Requiring two signals to agree mostly saved trading costs.** It did not give us a profitable rule we could rely on. We combined decisions on the same day and at the same time. We did not add the profits of strategies that would have taken the same trade.
+
+We started with 64 rules, corrected two calculation errors and added another 64. The [guide](indicator_guide.csv) labels the original rules O01–O64, the additions N01–N64 and 16 filters F01–F16. Filters decide whether to trade, not which side to take. The additions include volume surprises at the same time of day, the shape of recent price moves, differences between two markets, and how far prices moved for the volume traded. These are not 128 independent sources. On readings where both pointed in a direction, 40 additions agreed or disagreed with an original at least 90% of the time. Some hardly ever gave a signal together.
+
+### How many settings survived?
+
+Each row below keeps only settings that cleared the preceding rows. A setting is a choice of rules, market, timing and execution, not a trade. The expansion tested selected combinations, not every possible subset.
+
+| Check | Original 64, corrected | Expansion candidates | Expansion controls |
+|---|---:|---:|---:|
+| Registered | 32,811,216 | 53,380 | 1,440 |
+| Enough signals | 22,483,590 | 44,392 | 1,170 |
+| Complete prices as well | 20,198,394 | 41,188 | 932 |
+| Profitable after ordinary costs | 192,831 | 923 | 6 |
+| Profitable in all four cases | 1,508 | 20 | 0 |
+| Profit factor at least 1.10 at double cost | 253 | 6 | 0 |
+| Profitable in at least three year periods | 112 | 5 | 0 |
+| Not dependent on a few big wins | 19 | 1 | 0 |
+| Passed the check for searching many rules | 0 | 0 | 0 |
+
+The [stage counts by family](fusion_stages.csv) include all 54,820 expansion settings. Of those with enough signals, 3,204 candidates and 238 controls lacked complete execution prices. These are unresolved, not losses or zeroes. In the [single-rule results](single_rules.csv), no original or new single passed all four cost and timing cases. Blank medians mean there was no fully priced setting with enough activity. The medians are net dollars per setting over the window, not dollars per trade. Each of the 14 fully priced all-128 votes and 1,792 fully priced leave-one-out votes lost at ordinary costs. The 20 candidates that stayed profitable across all four cases were all on Nasdaq and fell into 13 overlapping groups. The only setting left before the final check used the **off** side of a filter, not the on side.
+
+**What we simulated.** We reused 718 sessions from June 2016 through December 2019 on S&P 500 (ES) and Nasdaq-100 (NQ) futures. We used full-size continuous charts with the dollar value of one micro contract, even before micros existed. The round trip cost $4 for MES or $2.50 for MNQ: $1.50 in commission and one tick of friction each way. We doubled the entire cost, delayed entry by a minute and applied both changes together. Contract rolls, timestamp labels and actual micro fills were not independently verified.
+
+We used completed bars before 11:15, noon, 1:00 or 2:30 p.m. New York time. The original study compared a time exit, a stop with a target and a trailing stop. The expansion used a fixed exit 30 minutes after the decision, even for delayed entries. It also checked the first change into a nonzero direction every five minutes from 11:15 to 2:30, using 11:10 as the starting reading. Two adjacent readings had to exist. A veto meant no retry that day. Each setting could enter at most once a day. Filters compared the current reading with the median of the prior 20 valid observations at that clock.
+
+**What counted.** At least 150 signals and at least 30 in each full year, 2017–19. Profit factor is total gains divided by the size of total losses. We removed the best 5% of trades and, separately, the best month. The rule had to remain profitable both ways, with no quarter contributing more than 35% of total net profit. The last check raised the evidence requirement to allow for 35 million attempts, using blocks of 5, 10 and 20 sessions. It assumes independent, symmetric block signs and can miss real but modest effects. It is not proof that every possible rule fails. Neither round used 2020 or later to score these combinations.
+
+**Why fewer trades looked better.** On 711 days with complete prices for both markets, we compared following each signal with simpler choices. Under doubled costs and a one-minute delay, requiring an original and a new signal to agree improved the average result by $1,916.21 over the average of the two singles. Avoided costs accounted for $1,905.04 (99.4%). Before costs, the improvement was just $11.17. The agreement rule still lost $1,529.04 on average over the period. Requiring two new signals to agree actually reduced gross profit by $1.18.
+
+Trading on the first change lost $237.08 more on average than taking the same number of trades at the same times with simple directions. None of the six [paired comparisons](paired_checks.csv) passed. A is the first choice named, B the benchmark. Each number is an average across alternatives, not a portfolio. We moved the trade dates around within each year 999 times. The difference had to beat at least 992 shifts. The rule also had to make money, beat its benchmark in all four cases and clear a separate evidence check. We only used the common days for this comparison, not to remove missing fills from the original tests.
+
+The [methods table](research_methods.csv) distinguishes 12 methods run, two partly covered and ten not run in this expansion. [Another 18 designs](data_needs.csv) require better data. For example, candle volume cannot tell us the order in which buyers and sellers traded at each price.
+
+## 10. Futures and fees
+
+An earlier [four-market search](futures_screen.csv) covered 25 trading ideas with different entries and exits. We tested ES and NQ from June 2016 through 2021. Gold (GC) and silver (SI) had only October 2025 through September 2026 in this screen, too little history to qualify. Each rule could trade once per day. We charged $1.50 per round trip plus a tick each way, used micro-sized values, filled stops first in ambiguous bars and checked delayed entry and doubled costs.
+
+| Historical search | Settings | With sufficient observations | Advanced |
+|---|---:|---:|---:|
+| Futures ideas | 1,008,000 | 123,243 | 0 |
+| Sham filters used for comparison | 144,000 | 17,278 | 0 |
+| Eight-input combinations on ES and NQ | 3,792 | 2,142 | 0 |
+
+The first two rows required at least 200 priced trades with no unresolved executions. Of the 1,008,000, 4,853 made money at ordinary costs, 716 at doubled costs and 29 Nasdaq settings also met the stability checks. None cleared the search adjustment. We did not move on to later index dates.
+
+The [eight-input study](eight_inputs.csv) reused those index dates. It tested price versus the volume-weighted average, moving averages, the opening range, volume, momentum, range position, failed breakouts and gaps. Rules required agreement or allowed one abstention, with no opposing votes. Entries were at fixed times, exiting at 3:55 p.m. Eastern. We required 100 priced trades and at least 15 in each of four full years. Of 265 settings positive at ordinary cost, double cost, delayed entry and without their five best trades, just 19 had no unresolved fills. None survived all checks.
+
+**Passing an evaluation is different from getting paid.** In a separate $50,000 simulation we compared fixed rules, sizes and reset limits over rolling 182-day windows. The model required a $3,000 evaluation gain, a trailing end-of-day loss limit of $2,000 and a buffer before the first withdrawal. We credited no payout on unresolved paths. In all 504 [fee scenarios](fee_scenarios.csv), the mean cash result per start was negative after simulated charges. The maxima in separate columns can come from different variants. Starts overlap: for gold there was just one separated window, so it cannot tell us how stable the result is. These are historical assumptions, not current offers, purchases or payouts.
+
+A different exercise used 29 non-overlapping 84-day windows and a fixed ten-micro Nasdaq proxy at $32.20 per round trip. One account passed once. Five exact copies passed five times, all in the same window. Rotating the signals across five accounts produced no passes. None reached a first eligible request. Average simulated results per window were −$54.14, −$270.69 and −$245.00 respectively. Duplicating the same trades also duplicated the fees.
+
+## 11. Replays and calendar
+
+### Would the chart rules have paid?
+
+We translated public descriptions into simple mechanical rules, not copies of the authors’ software or records. A catalogue of 58 listings is not 58 tested strategies. We reconstructed ten in the first pass, then tried two Bitcoin rules separately. A lead still being checked is not identified here.
+
+| What we checked | Result and limitation |
+|---|---|
+| Hourly Bitcoin trend, 2020–23 | 629 trades at $1,000 notional each. $1,014.27 gross less $1,510.64 in fees and slippage gave **−$496.37**. We charged 12 bp each way. Double costs gave −$2,007.01. A separate five-minute version had no valid trades and is untested. |
+| Three index entry patterns, October 2019 to December 2026 | All three lost after assuming one Nasdaq point or half an S&P point per round trip on proxy prices. The most frequent Nasdaq rule had 6,615 trades, averaging +0.010R before costs and −0.062R after. |
+| First 15-minute range break | Nasdaq lost 0.21 bp per trade exiting at 11 a.m. and made 2.67 bp exiting at 3:55 p.m. The later result was weak. The small-cap fund sample had just 52 trades. No option prices were tested. |
+| Five setups in three markets, 2023–24 | All 12 combinations with at least 100 active days lost after costs. Three were too rare. The only positive row had eight trades. Across rows, 48 paths remained unresolved. |
+| Seven directions at 10 a.m., 2023–24 | Six had enough observations. All seven lost on priced calls. The S&P gap rule got 164 of 292 directions right but still lost about 0.14 bp per trade. |
+| News window | From 30 minutes before to 15 minutes after major US releases, stops came faster. We did not establish that skipping the window improved returns. Normal costs can understate spreads around news. |
+| Six rules across 58 markets | Of 1,020 tests, 77 had too few trades, 50 looked interesting before allowing for luck and 893 did not. None cleared that hurdle. The screen used a cost snapshot and omitted funding. |
+| Four rules on the venue’s own short histories | 448 tests and eight pooled checks. None passed. Available history was capped at 500 candles per interval. No independent implementation check for this scan. |
+
+The [replay table](replay_results.csv) reports total dollars for five-minute setups and mean basis points per priced call for the 10 a.m. readings. Dollar runs risked a planned $100 per trade on midpoint prices and charged 0.94 bp for Nasdaq, 1.50 for the S&P and 1.61 for gold round trip. The index assumptions may be optimistic. The 10 a.m. test used 10:05–11:05 Eastern bid and ask prices plus 0.25 bp per side, with no extra commission. One missing quote pair was unresolved, not a flat return.
+
+**Short history and gaps.** After correcting a timing error, three mechanical [trigger checks](trigger_review.csv) on roughly 13.5 hours of reused history had 187 priced exits and one unresolved fill. The 37 exits after gaps mattered. Across these overlapping simulations, net was −$1,466.53, or −$2,921.03 when charging the worse of the stop and the next active exit after gaps. That is a sensitivity check, not a worst case or a portfolio. No complete funding or depth model was available. A separate 24-hour paper observation stopped scoring after a feed interruption with a position open. It had no scored exits and no verdict.
+
+### Calendar patterns are descriptive
+
+[Calendar summaries](calendar_summary.csv) cover 827 groups, using daily price returns for 2001–25, or 2015–25 for Bitcoin. Returns are percentages before costs, dividends and taxes. We omit percentages for groups with fewer than ten observations. A blank is not zero. The week-of-month label uses Friday’s date. SPY averaged −0.045% in the third week, while the S&P index averaged +0.096%. Quarterly ex-dividend dates can pull the fund price down. The two series are not independent evidence for a trade.
+
+Bitcoin uses UTC weekends. Gold futures can jump on rolls. We excluded long interruptions and daily USD/JPY returns touching three suspect dates. Opening and overnight splits are for the two index funds only. An ISO week can straddle New Year. Hundreds of groups on already studied dates are useful for asking questions, not for choosing a trade after seeing the answers.
+
+## 12. Paper trading snapshot
+
+**29 December 2026, 10:26 p.m. Eastern.** These are separate simulations with $25,000 each, not a combined account. At this snapshot 60 decisions led to 12 simulated fills. Nine had closed, one with a gain and eight with losses. Eight expired on time and one hit a stop. Three remained open. The numbers below include costs on closed trades only.
+
+| Book | Closed | Open | Closed net |
+|---|---:|---:|---:|
+| A | 1 | 1 | −$19.30 |
+| B | 2 | 0 | −$5.51 |
+| C | 2 | 0 | −$61.31 |
+| D | 1 | 1 | −$1.18 |
+| E | 1 | 1 | −$21.74 |
+| F | 2 | 0 | −$26.42 |
+
+The [snapshot](paper_snapshot.json) separately counts 1,000 configurations with 237 closed and 23 open simulated trades. Another 4,872 comparisons are not additional independent bets. Several rules can react to the same move. There are too few exits in the six books to rank them, and this is not a live tracker.
+
+Run `python check_update.py` in the repository to check the counts, cost arithmetic and snapshot against the published files. It does not download data, replay the original feeds or test a new strategy.
+
 ## Mistakes we found in our own work
 
 1. **Overlapping trades.** See the correction in section 5.
@@ -364,7 +464,10 @@ This covers one small model and two jobs. It is not a verdict on AI in trading.
 4. **A pass mark that was too loose.** For the final Nasdaq test we only asked for a profit "above zero" after costs. The rules cleared that by 0.004R, which means nothing, so we count it as a failure.
 5. **Dropping unfinished trades.** Our large searches skipped trades that hit neither the stop nor the target in time. Nobody can know that when entering. It was 28% of the trades of the gold rule that passed. The final tests include them.
 6. **Prices nobody could buy at.** Our first run of the political favourites test paid the listed price plus 1 cent and showed +3.0% a bet. In smaller markets, real buyers paid 2.3 cents more than the listed price on average, and in 29% of all cases nobody bought in our price range within two weeks. Using real purchases cut the profit to +1.0%.
+7. **A tie was not a crossover.** Rounding created 17 false Stochastic crosses and hid 25 others. Two CCI readings exactly at +100 were treated as above it. Those 44 readings on 43 dates changed the decision paths of 1,318,392 settings, not that many trades. With exact comparisons a second calculation matched all 367,616 original readings. The same 19 reached the final check. Their 3,676 recorded entries represented only 657 distinct date, time, market and direction combinations. See the [before and after counts](indicator_correction.csv). Only the corrected results are current.
+8. **Misaligned dates in a comparison.** The shift calculation stopped on an array shape error. We fixed the date indexing and checked all nine comparisons by explicit date mapping. Separate calculations also matched 3,768,064 new direction readings and 942,016 filter states. This checks our arithmetic on the same source, not agreement with another feed.
+9. **Reusing the latest close.** In the first short-history trigger trial, we used the same close both to build a price zone and to test a touch. That invalidated some touches before detection. The first version gets no performance credit. Section 11 uses separate context and evaluation times.
 
 ## Data
 
-Prices came from Exness, Dukascopy, HistData, Binance, Yahoo Finance and Cboe, plus public Polymarket data. Raw prices are not included because we do not have the right to share them. All of them can be downloaded free from the source.
+Prices came from Exness, Dukascopy, HistData, Binance, Yahoo Finance and Cboe, plus public Polymarket data. Raw prices are not included because we do not have the right to share them. The futures screens used [continuous minute bars from Syncster](https://huggingface.co/datasets/syncster-data/historical-market-data/tree/eff0dac55d843b3b83caec819efa213021a3e3e5/data/futures). Only derived summaries are included. The supplied tick files had overlapping rows and disagreed with minute aggregates, so we did not treat them as executable quotes.

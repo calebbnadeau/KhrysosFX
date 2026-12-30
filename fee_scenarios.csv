@@ -1,0 +1,6 @@
+panel,market,variants,starts_each,separated_starts_each,max_test_passes,max_first_eligible,positive_mean_variants,low_mean_USD,high_mean_USD
+Opening hour,ES,128,265,11,110,19,0,-1485.49,-267.45
+Opening hour,GC,128,26,1,11,3,0,-1413.69,-209.00
+Opening hour,NQ,128,265,11,108,37,0,-1200.16,-267.13
+Fixed clock,ES,60,161,7,3,0,0,-1501.08,-360.88
+Fixed clock,NQ,60,161,7,49,4,0,-1431.86,-486.31

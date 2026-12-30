@@ -1,0 +1,145 @@
+id,type,group,name,definition
+O01,direction,Trend,EMA stack,9/21/50 EMAs strictly stacked; otherwise neutral.
+O02,direction,Trend,Supertrend,State of a ten-bar Wilder ATR band at 3× around midpoint.
+O03,direction,Trend,KAMA slope,Ten-bar adaptive average slope over five minutes.
+O04,direction,Trend,Ichimoku Tenkan-Kijun,Nine-bar midpoint vs 26-bar midpoint. No shifted cloud.
+O05,direction,Trend,Hull slope,16-period Hull weighted average change.
+O06,direction,Trend,DMI spread,"Wilder 14 directional movement, plus vs minus."
+O07,direction,Trend,Aroon lead,Most recent high vs low in 25 minutes.
+O08,direction,Trend,Parabolic SAR,Parabolic state; acceleration 0.02 to 0.20.
+O09,direction,Momentum,RSI,Wilder 14 above or below 50.
+O10,direction,Momentum,Connors RSI,"Average of RSI(3), streak RSI(2), 100-return strict percent rank vs 50."
+O11,direction,Momentum,MACD histogram,12 minus 26 EMAs relative to 9 EMA of that difference.
+O12,direction,Momentum,Stochastic crossing,Fast 14 price position crosses its 3-bar average.
+O13,direction,Momentum,True strength index,Signed 25/13 smoothed close change over smoothed magnitude.
+O14,direction,Momentum,CCI,Typical price 20 CCI outside ±100.
+O15,direction,Momentum,Awesome oscillator,Five vs 34 mid-price averages.
+O16,direction,Momentum,Rate of change,Close vs 12 minutes ago.
+O17,direction,Price anchors,Cash VWAP,Price vs typical price weighted by volume from 09:30.
+O18,direction,Price anchors,High-anchor VWAP,Price vs VWAP from first 15-minute high bar.
+O19,direction,Price anchors,Low-anchor VWAP,Price vs VWAP from first 15-minute low bar.
+O20,direction,Price anchors,Previous cash close,Price vs previous eligible full cash close.
+O21,direction,Price anchors,Initial balance midpoint,Price vs midpoint of the first hour.
+O22,direction,Price anchors,Session opening price,Price vs 09:30 open.
+O23,direction,Price anchors,Previous cash pivot,"Price vs average of last cash high, low, close."
+O24,direction,Price anchors,Overnight midpoint,Price vs midpoint of 04:00–09:29 ET.
+O25,direction,Volume,OBV slope,Net signed volume over the last 20 bars.
+O26,direction,Volume,Chaikin money flow,Volume-weighted close location over 20 bars.
+O27,direction,Volume,Money flow index,Signed 14-bar typical-price money flow relative to balance.
+O28,direction,Volume,Force index,13 EMA of price change × volume.
+O29,direction,Volume,VWMA slope,20-bar VWMA change over five minutes.
+O30,direction,Volume,Ease of movement,14-bar movement of midpoint weighted by range / volume.
+O31,direction,Volume,Price-volume trend,Sum of one-minute returns × volume over 20 bars.
+O32,direction,Volume,Volume climax close location,Volume >2× preceding 20 mean; close in outer quarter.
+O33,direction,Range,Donchian break,Close beyond preceding 20-minute high or low.
+O34,direction,Range,Bollinger reentry,"Return across a ±2σ, 20-close band."
+O35,direction,Range,Keltner break,Close beyond EMA20 ±2 ATR14.
+O36,direction,Range,Opening range break,Price outside the first 15-minute range.
+O37,direction,Range,Initial balance extension,Price outside the first hour range.
+O38,direction,Range,Overnight break,Price outside 04:00–09:29 range.
+O39,direction,Range,Prior cash extreme break,Price outside previous eligible cash range.
+O40,direction,Range,Inside bar break,Five-minute inside bar followed by closing breakout.
+O41,direction,Structure,Prior high low sweep,Last five minutes sweep and reclaim a previous cash extreme.
+O42,direction,Structure,Failed opening break,Latest five-minute bar rejects a 15-minute opening level.
+O43,direction,Structure,Wick rejection,Five-minute rejection wick >60% of range with matching body.
+O44,direction,Structure,Fair value gap,Non-overlap of current and two-bars-back five-minute ranges.
+O45,direction,Structure,Inverse fair value gap,First closing violation now of a prior still-intact gap.
+O46,direction,Structure,Engulfing,Five-minute opposite body engulfs prior body.
+O47,direction,Structure,Confirmed swing break,Closing cross of last pivot confirmed before last 5m bar.
+O48,direction,Structure,Swing failure,Penetrate and reclaim a previously confirmed pivot.
+O49,direction,Timeframes,First 15 minute drift,09:30–09:44 net direction.
+O50,direction,Timeframes,First hour drift,09:30–10:29 net direction.
+O51,direction,Timeframes,Last 5 minute impulse,Body of latest completed five minutes.
+O52,direction,Timeframes,Last 30 minute regression,Least-squares slope sign over 30 one-minute closes.
+O53,direction,Timeframes,Last completed 15 minute bar,Latest closed 15-minute candle.
+O54,direction,Timeframes,Consecutive 5 minute bars,Last two five-minute bodies agree.
+O55,direction,Timeframes,Morning gap sign,Opening price vs previous valid cash close.
+O56,direction,Timeframes,Overnight return,04:00 opening to 09:29 close.
+O57,direction,Cross market,Companion VWAP,Other market vs its own session VWAP.
+O58,direction,Cross market,ES-NQ divergence,Opposite moves from cash open: point back against own move.
+O59,direction,Cross market,Relative strength spread,Own minus companion 30-minute return.
+O60,direction,Cross market,Companion ORB,Other market outside 15-minute opening range.
+O61,direction,Cross market,Companion EMA,Other market 9/21/50 EMA stack.
+O62,direction,Cross market,Companion first hour drift,First cash hour of other market.
+O63,direction,Cross market,Companion morning gap,Companion open vs previous cash close.
+O64,direction,Cross market,Companion sweep,Other market rejects a previous cash extreme.
+N01,direction,Slot surprises,Busy five,Last five-minute body sign if its volume is above its same-clock median.
+N02,direction,Slot surprises,Range escape,Five-minute close location vs its midpoint if its range is above its median.
+N03,direction,Slot surprises,Quiet drift,15-minute body sign when 15-minute volume is below its median.
+N04,direction,Slot surprises,Range acceleration,Five-minute body sign when range minus previous five-minute range exceeds its median.
+N05,direction,Slot surprises,Unexpected impulse,Five-minute body minus the same-clock median body.
+N06,direction,Slot surprises,First-hour volume skew,First hour body sign if its total volume exceeds the first-hour median.
+N07,direction,Slot surprises,New high on volume,Last five closes beyond the preceding 15-minute high/low with above-median five-minute volume.
+N08,direction,Slot surprises,Narrow busy rejection,Negate five-minute body sign if volume above median and range at or below median.
+N09,direction,Tails and jumps,Upside semivariance,Sum of signed squared one-minute close changes over 30 minutes.
+N10,direction,Tails and jumps,Jump direction,"Largest absolute close change in 30 minutes, latest tie wins."
+N11,direction,Tails and jumps,After the jump,"Sum of last 30 changes excluding the single largest absolute one, latest tie wins."
+N12,direction,Tails and jumps,Tail imbalance,Largest positive vs magnitude of largest negative one-minute close change in 30 minutes.
+N13,direction,Tails and jumps,Volatility turn,Signed variance of last 15 changes minus that of preceding 15.
+N14,direction,Tails and jumps,Gap pressure,Sum of 30 one-minute opens minus their respective preceding closes.
+N15,direction,Tails and jumps,Jump cluster,Sum changes whose absolute size exceeds twice the median absolute change over 30.
+N16,direction,Tails and jumps,Wick variance,Sum of lower wick squares minus upper wick squares over 15 one-minute candles.
+N17,direction,Technical shape,Vortex spread,"Sum of absolute high minus previous low distances vs low minus previous high distances, 14 minutes."
+N18,direction,Technical shape,Ultimate oscillator,"Above or below 50; weighted 4:2:1 buying pressure over true range for 7,14,28 minutes. Flat ratio is half."
+N19,direction,Technical shape,Williams %R zones,"Over last 14 minutes, upper fifth long, lower fifth short; strict boundaries. Related to stochastic K."
+N20,direction,Technical shape,Elder Ray balance,"Last high plus low minus twice EMA13 of one-minute closes, seeded at first cash close."
+N21,direction,Technical shape,TRIX slope,"Change of triple EMA15 of one-minute closes (TRIX sign), initialized at first cash close."
+N22,direction,Technical shape,Heikin-Ashi body,Latest synthetic five-minute close vs recursive open seeded first cash five-minute open/close midpoint. Never a fill.
+N23,direction,Technical shape,Regression surprise,"Last one-minute close vs extrapolation from prior 20 one-minute closes, ordinary least squares."
+N24,direction,Technical shape,Median slope,Median of all 45 pair slopes across last ten completed five-minute closes.
+N25,direction,Price and volume,VWAP extension,Close more than one weighted SD above or below cash minute typical-price VWAP.
+N26,direction,Price and volume,Volume median,Close vs the lower weighted median of one-minute closes over 30 minutes.
+N27,direction,Price and volume,Peak minute anchor,"Close vs high-low midpoint of highest-volume minute in 30, latest tie wins."
+N28,direction,Price and volume,Upper-half activity,Volume on minute closes above vs below midpoint of last 30-minute range; midpoint ignored.
+N29,direction,Price and volume,VWAP minus TWAP,Volume-weighted minus simple mean of minute typical prices over cash prefix.
+N30,direction,Price and volume,Volume migration,Latest 15-minute close-based VWAP minus preceding 15-minute close-based VWAP.
+N31,direction,Price and volume,End-weighted pressure,Last ten minute bodies weighted by volume and increasing weights 1 to 10.
+N32,direction,Price and volume,High-volume body,"Sum of minute bodies with volume strictly above 30-minute median, last 30 minutes."
+N33,direction,Paired markets,Residual move,Last five-minute close change less no-intercept peer hedge; estimate on previous 30 one-minute changes.
+N34,direction,Paired markets,Lagged response,"Peer last minute change times sign of lag-one peer-to-own cross product sum over 30, no future pair."
+N35,direction,Paired markets,Lead imbalance,Difference in peer-to-own vs own-to-peer lag cross products times sign of peer five-minute body.
+N36,direction,Paired markets,Peer tail,"Peer signed squared changes, last 15 minutes."
+N37,direction,Paired markets,Peer shock disagreement,Own five-minute body if opposite peer body and own five-minute range exceeds its own same-clock median.
+N38,direction,Paired markets,Relative range location,"Own close rank in 30-minute high-low range minus peer rank, flat range at midpoint."
+N39,direction,Paired markets,Joint new extreme,Both markets close beyond their preceding 15-minute highs or both below lows on the latest five.
+N40,direction,Paired markets,Peer residual catch-up,Peer 15-minute body if own absolute move is smaller as fraction of its 15-minute range. Flat fraction zero.
+N41,direction,Prior session,Camarilla R3/S3,Close beyond previous cash close plus or minus 1.1 times prior range divided by four.
+N42,direction,Prior session,Central pivot range,"Close above both prior midpoint and its reflection through pivot, or below both."
+N43,direction,Prior session,Prior weighted price,Close vs prior full cash minute typical-price VWAP.
+N44,direction,Prior session,Gap fraction,Close vs midpoint of prior cash close and current cash open.
+N45,direction,Prior session,Previous session body,Prior full cash close minus prior cash open.
+N46,direction,Prior session,Range expansion bias,Upper extension above prior high minus lower extension below prior low over cash so far.
+N47,direction,Prior session,Prior range re-entry,Gap open above prior high then close inside gives short; below then inside gives long.
+N48,direction,Prior session,Closing drive,Last 30-minute body of prior full cash session.
+N49,direction,Slot history,Slot body persistence,Sum of historical five-minute body signs at this clock.
+N50,direction,Slot history,Slot 30-minute median,Median historical 30-minute body at this clock.
+N51,direction,Slot history,Weekday slot,Sum of historical 15-minute bodies matching current weekday.
+N52,direction,Slot history,Slot outlier drift,Sum of historical five-minute bodies excluding smallest and largest.
+N53,direction,Slot history,High-volume history,Sum of historical five-minute bodies on above-median slot volume.
+N54,direction,Slot history,Slot regime turn,Most recent five historical 15-minute bodies vs mean of preceding 15.
+N55,direction,Slot history,Range-weighted history,Sum of historical five-minute ranges weighted by sign of each five-minute body.
+N56,direction,Slot history,Early lead match,Sum of historical 15-minute bodies when first-hour direction agrees with current nonzero first hour.
+N57,direction,Effort and response,Close efficiency,"Sum last 15 minute body-to-range fractions, flat contributes zero."
+N58,direction,Effort and response,Wick effort,Last 15 minutes sum of volume times lower wick minus upper wick.
+N59,direction,Effort and response,Busy failure,Opposite five-minute body when volume above preceding five but absolute body smaller.
+N60,direction,Effort and response,Directional volume surprise,Last 30 minutes sum of close change signs times volume deviations from its 30-minute mean.
+N61,direction,Effort and response,Volume asymmetry,Mean minute volume on positive bodies vs negative bodies over 30 minutes; require both.
+N62,direction,Effort and response,Range absorption proxy,Lower minus upper five-minute wick on higher volume and narrower range than preceding five. Not order flow.
+N63,direction,Effort and response,Late drive,Latest five-minute body minus preceding five when volume also increased.
+N64,direction,Effort and response,Participation breadth,Sign of advancing minus declining minute closes among last 30 whenever 30-minute volume beats same-clock median.
+F01,filter,Condition,Choppiness 14,"Sum of 14 true ranges divided by 14-minute high-low width; monotonic in CHOP, flat treated as 1."
+F02,filter,Condition,Band width,"Population variance of the latest 20 closes, a squared band-width measure."
+F03,filter,Condition,Squeeze intensity,"20-minute close SD squared divided by mean true range squared, flat zero. Higher means looser."
+F04,filter,Condition,Volatility burst,"Last five squared changes as a share of 30, flat zero."
+F05,filter,Condition,Jump dominance,"Largest squared change as share of 30, flat zero."
+F06,filter,Condition,Wick share,Sum of wick lengths divided by total one-minute ranges over 15; flat zero.
+F07,filter,Condition,Directional persistence,Count consecutive same-sign nonzero change pairs among last 30.
+F08,filter,Condition,Reversal rate,"Count sign flips across adjacent nonzero changes in last 30, zeros break runs."
+F09,filter,Condition,Volume burst,Latest five-minute volume divided by last 30-minute volume.
+F10,filter,Condition,Volume dispersion,Sum of squared volume shares over 30 minutes.
+F11,filter,Condition,Clock activity,Last 15 minutes total volume.
+F12,filter,Condition,Opening expansion,"Cash range through now divided by first-hour range, use minimum one tick denominator."
+F13,filter,Condition,Cross correlation,Uncentered cosine similarity of own and peer last 30 one-minute changes; flat zero.
+F14,filter,Condition,Market separation,Absolute difference in close rank in each 30-minute high-low range.
+F15,filter,Condition,Trend fit,OLS R-squared of last 30 closes vs time; flat zero.
+F16,filter,Condition,Gap size,Absolute opening gap vs prior eligible full session close.

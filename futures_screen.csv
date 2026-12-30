@@ -1,0 +1,101 @@
+market,type,family,settings,with_trade,any_gap,priced_200_clean,profitable,doubled_positive,stable,advanced
+ES,screen,IB breakout,10500,10500,4196,3887,13,0,0,0
+ES,screen,IB failed breakout,10500,10500,2620,1092,13,0,0,0
+ES,screen,ORB,10500,10500,5114,4448,5,0,0,0
+ES,screen,Prior day sweep,10500,10500,336,0,0,0,0,0
+ES,screen,Asia sweep,10500,10500,86,0,0,0,0,0
+ES,screen,London sweep,10500,10500,1201,642,14,0,0,0
+ES,screen,FVG continuation,10500,10500,2339,1494,14,0,0,0
+ES,screen,IFVG,10500,9550,604,0,0,0,0,0
+ES,screen,Wick reclaim proxy,10500,10500,2173,854,1,0,0,0
+ES,screen,VWAP reversion,10500,10500,5765,4261,10,0,0,0
+ES,screen,VWAP continuation,10500,10500,2499,2508,6,0,0,0
+ES,screen,Lorentzian distance vote proxy,10500,10500,6170,4096,5,0,0,0
+ES,screen,EMA pullback,10500,10500,5365,4281,16,0,0,0
+ES,screen,Gap fill,10500,10500,3778,6210,28,0,0,0
+ES,screen,Bollinger reversion,10500,10500,3678,2391,13,0,0,0
+ES,screen,Range expansion,10500,10500,2500,680,5,0,0,0
+ES,screen,Inside bar,10500,10450,1367,0,0,0,0,0
+ES,screen,First hour trend,10500,10500,4584,4561,23,0,0,0
+ES,screen,Last hour trend,10500,10500,812,9688,2,0,0,0
+ES,screen,ES NQ divergence,10500,10500,1283,308,1,0,0,0
+ES,screen,Failed ORB,10500,10500,3282,1262,22,0,0,0
+ES,screen,Candle exhaustion,10500,10500,2109,163,0,0,0,0
+ES,screen,Prior week sweep,10500,10500,376,0,0,0,0,0
+ES,screen,Volume regime,10500,10500,6188,3895,4,0,0,0
+ES,control,Sham gate,36000,36000,10648,7804,8,0,0,0
+GC,screen,IB breakout,10500,10300,1479,0,0,0,0,0
+GC,screen,IB failed breakout,10500,10500,233,0,0,0,0,0
+GC,screen,ORB,10500,10500,1568,0,0,0,0,0
+GC,screen,Prior day sweep,10500,9750,0,0,0,0,0,0
+GC,screen,Asia sweep,10500,10000,80,0,0,0,0,0
+GC,screen,London sweep,10500,10500,779,0,0,0,0,0
+GC,screen,FVG continuation,10500,10500,1596,0,0,0,0,0
+GC,screen,IFVG,10500,8200,552,0,0,0,0,0
+GC,screen,Wick reclaim proxy,10500,10500,1841,0,0,0,0,0
+GC,screen,VWAP reversion,10500,10500,2651,0,0,0,0,0
+GC,screen,VWAP continuation,10500,10500,1283,0,0,0,0,0
+GC,screen,Lorentzian distance vote proxy,10500,10500,5177,447,81,36,0,0
+GC,screen,EMA pullback,10500,10500,4329,0,0,0,0,0
+GC,screen,Gap fill,10500,10500,3110,0,0,0,0,0
+GC,screen,Bollinger reversion,10500,10500,3632,0,0,0,0,0
+GC,screen,Range expansion,10500,10350,1447,0,0,0,0,0
+GC,screen,Inside bar,10500,9968,1259,0,0,0,0,0
+GC,screen,First hour trend,10500,10500,1537,0,0,0,0,0
+GC,screen,Last hour trend,10500,10500,915,1257,69,0,0,0
+GC,screen,GC SI divergence,10500,10400,954,0,0,0,0,0
+GC,screen,Failed ORB,10500,10450,1716,0,0,0,0,0
+GC,screen,Candle exhaustion,10500,10500,2263,0,0,0,0,0
+GC,screen,Prior week sweep,10500,9350,0,0,0,0,0,0
+GC,screen,Volume regime,10500,10500,5218,449,101,29,0,0
+GC,control,Sham gate,36000,35550,4207,0,0,0,0,0
+NQ,screen,IB breakout,10500,10400,3988,3635,274,38,0,0
+NQ,screen,IB failed breakout,10500,10500,764,1320,106,6,0,0
+NQ,screen,ORB,10500,10500,4966,4406,410,51,1,0
+NQ,screen,Prior day sweep,10500,10500,919,50,0,0,0,0
+NQ,screen,Asia sweep,10500,10500,454,0,0,0,0,0
+NQ,screen,London sweep,10500,10500,1178,298,59,26,0,0
+NQ,screen,FVG continuation,10500,10500,3126,1647,199,51,2,0
+NQ,screen,IFVG,10500,9600,500,0,0,0,0,0
+NQ,screen,Wick reclaim proxy,10500,10500,1605,1074,97,11,0,0
+NQ,screen,VWAP reversion,10500,10500,5022,4979,350,31,1,0
+NQ,screen,VWAP continuation,10500,10500,1553,2588,269,47,6,0
+NQ,screen,Lorentzian distance vote proxy,10500,10500,5571,4736,144,12,0,0
+NQ,screen,EMA pullback,10500,10500,3162,6307,371,58,6,0
+NQ,screen,Gap fill,10500,10500,4143,5768,457,56,2,0
+NQ,screen,Bollinger reversion,10500,10500,3127,3123,256,35,1,0
+NQ,screen,Range expansion,10500,10500,2908,699,49,1,0,0
+NQ,screen,Inside bar,10500,10350,995,852,90,15,0,0
+NQ,screen,First hour trend,10500,10500,3671,5306,503,60,1,0
+NQ,screen,Last hour trend,10500,10500,800,9650,118,3,0,0
+NQ,screen,ES NQ divergence,10500,10500,1422,350,81,22,0,0
+NQ,screen,Failed ORB,10500,10500,1244,1744,194,48,0,0
+NQ,screen,Candle exhaustion,10500,10500,2560,728,129,26,4,0
+NQ,screen,Prior week sweep,10500,10500,407,0,0,0,0,0
+NQ,screen,Volume regime,10500,10500,5568,4689,148,15,5,0
+NQ,control,Sham gate,36000,36000,7650,9474,477,28,0,0
+SI,screen,IB breakout,10500,10350,1852,0,0,0,0,0
+SI,screen,IB failed breakout,10500,10450,1211,0,0,0,0,0
+SI,screen,ORB,10500,10500,3234,0,0,0,0,0
+SI,screen,Prior day sweep,10500,9750,0,0,0,0,0,0
+SI,screen,Asia sweep,10500,7800,18,0,0,0,0,0
+SI,screen,London sweep,10500,9900,0,0,0,0,0,0
+SI,screen,FVG continuation,10500,10500,2302,0,0,0,0,0
+SI,screen,IFVG,10500,8294,252,0,0,0,0,0
+SI,screen,Wick reclaim proxy,10500,10500,3000,0,0,0,0,0
+SI,screen,VWAP reversion,10500,10500,4346,0,0,0,0,0
+SI,screen,VWAP continuation,10500,10500,2375,0,0,0,0,0
+SI,screen,Lorentzian distance vote proxy,10500,10500,6781,213,48,27,0,0
+SI,screen,EMA pullback,10500,10500,5567,0,0,0,0,0
+SI,screen,Gap fill,10500,10500,2927,0,0,0,0,0
+SI,screen,Bollinger reversion,10500,10450,3301,0,0,0,0,0
+SI,screen,Range expansion,10500,10350,2066,0,0,0,0,0
+SI,screen,Inside bar,10500,10222,2065,0,0,0,0,0
+SI,screen,First hour trend,10500,10500,2264,0,0,0,0,0
+SI,screen,Last hour trend,10500,10500,7909,0,0,0,0,0
+SI,screen,GC SI divergence,10500,10500,2197,0,0,0,0,0
+SI,screen,Failed ORB,10500,10500,1288,0,0,0,0,0
+SI,screen,Candle exhaustion,10500,10450,1732,0,0,0,0,0
+SI,screen,Prior week sweep,10500,5100,0,0,0,0,0,0
+SI,screen,Volume regime,10500,10500,6773,207,55,12,0,0
+SI,control,Sham gate,36000,34800,8791,0,0,0,0,0

@@ -1,0 +1,23 @@
+test,market,rule,priced,sample_days,unresolved,units,gross,net,double_cost,result
+5-minute setup,GOLD,Gap touch,454,281,2,USD total,11.4200,-5513.2100,-11037.8300,Did not pass
+5-minute setup,GOLD,Second sweep,155,133,0,USD total,294.7200,-1555.7500,-3406.2200,Did not pass
+5-minute setup,GOLD,Gap inversion,964,479,8,USD total,-1648.0500,-10493.6600,-19339.2700,Did not pass
+5-minute setup,GOLD,Sweep + inversion,756,449,7,USD total,898.4300,-5850.3900,-12599.2000,Did not pass
+5-minute setup,GOLD,Paired targets,18,17,0,USD total,152.2200,-35.5500,-223.3200,Small sample
+5-minute setup,NAS100,Gap touch,1814,505,2,USD total,-6113.1600,-23580.6000,-41048.0500,Did not pass
+5-minute setup,NAS100,Second sweep,526,339,0,USD total,-3172.4900,-7999.6800,-12826.8800,Did not pass
+5-minute setup,NAS100,Gap inversion,1202,501,8,USD total,-4033.2200,-9243.9500,-14454.6700,Did not pass
+5-minute setup,NAS100,Sweep + inversion,961,483,7,USD total,-2311.9100,-6230.4200,-10148.9300,Did not pass
+5-minute setup,NAS100,Paired targets,28,26,0,USD total,92.3700,-56.5000,-205.3600,Small sample
+5-minute setup,SP500,Gap touch,715,332,3,USD total,-946.8800,-9555.8300,-18164.7700,Did not pass
+5-minute setup,SP500,Second sweep,254,197,1,USD total,235.1400,-2790.6800,-5816.5000,Did not pass
+5-minute setup,SP500,Gap inversion,1089,480,5,USD total,-116.3600,-9090.1500,-18063.9400,Did not pass
+5-minute setup,SP500,Sweep + inversion,902,463,5,USD total,558.3200,-6581.3100,-13720.9500,Did not pass
+5-minute setup,SP500,Paired targets,8,8,0,USD total,356.7200,299.0000,241.2900,Small sample
+10:00 signal,GOLD,30-minute gap revisit,285,285,0,bp per trade,0.1934,-0.8865,-1.9664,Did not pass
+10:00 signal,GOLD,Hourly peaks and troughs,259,259,0,bp per trade,-0.6599,-1.7402,-2.8205,Did not pass
+10:00 signal,NAS100,30-minute gap revisit,329,329,0,bp per trade,-2.8752,-5.2046,-7.5341,Did not pass
+10:00 signal,NAS100,Hourly peaks and troughs,231,231,0,bp per trade,0.3871,-1.9292,-4.2454,Did not pass
+10:00 signal,PAIR,Index disagreement,84,84,0,bp per trade,-4.7769,-7.1230,-9.4692,Small sample
+10:00 signal,SP500,30-minute gap revisit,292,292,0,bp per trade,2.3674,-0.1365,-2.6405,Did not pass
+10:00 signal,SP500,Hourly peaks and troughs,227,227,1,bp per trade,-0.8706,-3.3714,-5.8721,Did not pass

@@ -1,0 +1,13 @@
+measure,superseded,corrected,change
+Registered settings,32811216,32811216,0
+Enough trades,22483662,22483590,-72
+Enough trades and fully priced,20198544,20198394,-150
+Base profit after costs,193199,192831,-368
+Profitable in all stress tests,1524,1508,-16
+Stressed profit factor ≥ 1.10,257,253,-4
+Stable years,116,112,-4
+Passed trim and concentration tests,19,19,0
+Passed search correction,0,0,0
+Below minimum sample,10327554,10327626,72
+Adequate but missing fills,2285118,2285196,78
+Distinct fixed-clock entry schedules,9946888,9946956,68
