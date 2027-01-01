@@ -6,10 +6,11 @@ Open research on gold, currencies, stock-index futures, crypto and prediction ma
 
 ## What we found so far
 
-Updated 29 December 2026. See the [full results](RESULTS.md), [indicator guide](indicator_guide.csv) and [paper snapshot](RESULTS.md#12-paper-trading-snapshot).
+Updated 31 December 2026. See the [full results](RESULTS.md), [indicator guide](indicator_guide.csv) and [paper snapshot](RESULTS.md#12-paper-trading-snapshot).
 
 | We tested | What happened |
 |---|---|
+| [Gold order flow and timing](RESULTS.md#13-gold-order-flow-and-timing) | Large trades and faster trading gave no consistent direction. The model trained to copy hindsight trades lost money. |
 | Combining 128 direction rules and 16 filters | Of 53,380 candidate settings, 41,188 had enough signals and complete prices. 20 stayed profitable under higher costs and slower fills. None passed the final check for luck |
 | Did two signals agreeing help? | In the old-plus-new comparison, 99.4% of the improvement came from paying costs less often. The average rule still lost money |
 | The original 64 rules, corrected | We fixed 44 wrong readings and reran 32,811,216 settings. The same 19 reached the last check. None passed |

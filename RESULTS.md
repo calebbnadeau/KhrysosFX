@@ -1,8 +1,8 @@
 # Results
 
-Updated 29 December 2026. These are historical studies and a separate, dated paper simulation. No real money was traded.
+Updated 31 December 2026. These are historical studies and a separate, dated paper simulation. No real money was traded.
 
-**Latest:** [Combining indicators](#9-combining-indicators) · [Futures and fees](#10-futures-and-fees) · [Replays and calendar](#11-replays-and-calendar) · [Paper trading](#12-paper-trading-snapshot)
+**Latest:** [Gold order flow and timing](#13-gold-order-flow-and-timing) · [Combining indicators](#9-combining-indicators) · [Futures and fees](#10-futures-and-fees) · [Replays and calendar](#11-replays-and-calendar) · [Paper trading](#12-paper-trading-snapshot)
 
 **How to read this.** "After costs" means after the charges described for that study. Some use quotes, others use assumptions. R is the amount risked on a trade, so +0.10R means making 10% of the risk on average. A bp is 0.01%. The t-value shows how far a result sits from luck: around 2 is interesting for a single idea, and the bar rises with every extra idea tried.
 
@@ -455,6 +455,21 @@ Bitcoin uses UTC weekends. Gold futures can jump on rolls. We excluded long inte
 The [snapshot](paper_snapshot.json) separately counts 1,000 configurations with 237 closed and 23 open simulated trades. Another 4,872 comparisons are not additional independent bets. Several rules can react to the same move. There are too few exits in the six books to rank them, and this is not a live tracker.
 
 Run `python check_update.py` in the repository to check the counts, cost arithmetic and snapshot against the published files. It does not download data, replay the original feeds or test a new strategy.
+
+## 13. Gold order flow and timing
+
+**Heavy buying or selling alone did not tell us which way gold would go next.** This is a small historical sample, not a live trading record.
+
+| Question | What happened |
+|---|---|
+| Did unusually large trades or faster trading signal direction? | The relationship changed sign across dates at every horizon we checked: 1, 5 and 15 minutes. |
+| Did recent momentum help predict the next one-minute candle’s opening price? | With 15 seconds left, the forecast missed by 8.93 ticks on average versus 8.69 for simply using the last trade. The last trade was closer on average on every date. |
+| Could a model copy trades chosen with hindsight? | On 48 later Micro Gold sessions it lost $85 per session per contract at $3.50 round-trip cost and $119 at $5.50. Staying out made $0. |
+| Could different exits rescue the entries? | On identical entries, no alternative reliably beat a target of twice the initial risk after accounting for multiple comparisons. That does not prove the exits are equivalent. |
+
+The first two checks used Gold and Micro Gold trade records from just 11 dates in three periods. Only one date had both markets. We compared unusually large buyer- and seller-initiated trades and measured trading speed against the preceding 30 minutes. We corrected a speed cutoff that originally used the whole day. These checks used trade prices, not guaranteed fills. They do not settle whether orders refilling at a price can help identify reversals.
+
+The last two checks used five-minute Micro Gold bars from October through December 2026 after development on full-size Gold. The model could use only information available before the simulated entry. The hindsight benchmark could see future prices. The later sessions have now been used and cannot serve as a new blind test.
 
 ## Mistakes we found in our own work
 
